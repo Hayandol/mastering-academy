@@ -152,3 +152,72 @@ font:700 13px/1 var(--sans);padding:12px 16px;border-radius:8px;white-space:nowr
 @media (max-width:640px){.app{padding:12px 10px 22px}.pads{grid-template-columns:repeat(3,1fr)}.level-grid{grid-template-columns:1fr}
 .pack-row{grid-template-columns:repeat(2,1fr)}.q-choices{grid-template-columns:1fr 1fr}.quiz-body{grid-template-columns:1fr}.track-title{font-size:23px}
 .topbar{flex-direction:column;align-items:flex-start}.top-right{justify-content:flex-start}.quiz-diff{margin-left:0}}
+
+/* ===== v2026.12.17 · 선택 상태 강조 (선택 버튼 색상 확연히 표시) ===== */
+.card{padding-top:10px}
+.card.active,.card.active.dim{opacity:1;color:#04140f;
+  background:linear-gradient(180deg,#3df0b2,#1fc994)!important;border:2px solid #c9ffe9!important;
+  box-shadow:0 0 0 2px rgba(46,230,166,.45),0 0 26px rgba(46,230,166,.55)!important}
+.card.active .term{color:#03120d;font-weight:800}
+.card.active .params{color:#053325;font-weight:700}
+.card.active .guide{color:#07291e}
+.card.active .guide b{color:#03120d}
+.card.active .meas{color:#0a3d2c;font-weight:600}
+.card.active .tag{background:rgba(3,18,13,.14);border-color:#06301f;color:#03120d}
+.card.active.fail{background:linear-gradient(180deg,#ff7b87,#e8455a)!important;border-color:#ffd6da!important;box-shadow:0 0 0 2px rgba(255,93,108,.45),0 0 26px rgba(255,93,108,.5)!important}
+.card.active.fail .term,.card.active.fail .guide,.card.active.fail .guide b,.card.active.fail .params,.card.active.fail .meas{color:#2a0308}
+.card.active.fail .tag{color:#2a0308;border-color:#5a0710;background:rgba(255,255,255,.25)}
+/* LIVE 카드(멀티밴드 ON)는 보라 계열로 구분 */
+.card.active[data-live]{background:linear-gradient(180deg,#b3a6ff,#8574f0)!important;border-color:#e4deff!important;box-shadow:0 0 0 2px rgba(157,140,255,.45),0 0 26px rgba(157,140,255,.5)!important}
+.card.active[data-live] .term,.card.active[data-live] .params,.card.active[data-live] .guide{color:#120b33}
+.card.active[data-live] .tag{color:#120b33;border-color:#2c2270;background:rgba(255,255,255,.3)}
+/* 선택됨 배지 */
+.sel-pill{display:inline-block;margin-left:6px;font:800 9.5px/1 var(--mono);letter-spacing:.08em;padding:4px 7px;border-radius:999px;
+  background:#03120d;color:#5dffc4;box-shadow:0 0 8px rgba(0,0,0,.25);vertical-align:middle;white-space:nowrap}
+.card.active.fail .sel-pill{background:#3a040b;color:#ffd6da}
+.card.active[data-live] .sel-pill{background:#150d3d;color:#e4deff}
+.ladder-pill{display:none}
+.card.active .ladder-pill{display:inline-block;background:#03120d;color:#5dffc4}
+.card.active .ladder button{border-color:rgba(3,18,13,.45);color:#052a1d;background:rgba(255,255,255,.25)}
+.ladder button.active,.card.active .ladder button.active{color:#1a1200!important;background:linear-gradient(180deg,#ffd27a,#ffb547)!important;border-color:#fff1d0!important;
+  box-shadow:0 0 0 2px rgba(255,181,71,.5),0 0 14px rgba(255,181,71,.6);font-weight:800}
+/* 구간 패드 01~06 */
+.pad.active{background:linear-gradient(180deg,#4fe0ff,#1fb6dc)!important;border:2px solid #d6f8ff!important;
+  box-shadow:0 0 0 2px rgba(56,214,245,.45),0 0 22px rgba(56,214,245,.55)!important}
+.pad.active b{color:#02141a!important;font-weight:800}
+.pad.active small{color:#04222c;font-weight:600}
+.pad .sel-pill{display:none;margin:6px 0 0;background:#02141a;color:#7fe9ff}
+.pad.active .sel-pill{display:inline-block}
+/* A/B */
+.abbtn.active{color:#02141a!important;background:linear-gradient(180deg,#5fe4ff,#22bde2)!important;font-weight:800;
+  box-shadow:inset 0 0 0 2px #e0faff,0 0 16px rgba(56,214,245,.55)}
+.abbtn.active::after{content:" ● 재생 중";font-size:9px;letter-spacing:.04em}
+#abWet.active,#qMystery.active{color:#03120d!important;background:linear-gradient(180deg,#4ff2b8,#22c990)!important;box-shadow:inset 0 0 0 2px #d4ffef,0 0 16px rgba(46,230,166,.55)}
+/* GAIN MATCH */
+.switch{padding:7px 10px;border-radius:7px;border:1px solid transparent;transition:.15s}
+.switch:hover{border-color:var(--line2)}
+.switch.on,.switch:has(input:checked){color:#1a1200!important;background:linear-gradient(180deg,#ffd27a,#ffb547);border-color:#fff1d0;font-weight:800;
+  box-shadow:0 0 0 2px rgba(255,181,71,.4),0 0 18px rgba(255,181,71,.55)}
+.switch.on span,.switch:has(input:checked) span{background:#7a5410}
+.switch.on span:after,.switch:has(input:checked) span:after{background:#fff}
+.switch.on::after,.switch:has(input:checked)::after{content:"ON";font:800 9.5px/1 var(--mono);padding:3px 6px;border-radius:999px;background:#1a1200;color:#ffd27a}
+/* 코스 전환 Training / Pro */
+.ct-btn{position:relative;border:2px solid transparent}
+.ct-btn.active[data-mode=training]{background:linear-gradient(180deg,#3df0b2,#1fc994)!important;color:#03120d!important;border-color:#c9ffe9;
+  box-shadow:0 0 0 2px rgba(46,230,166,.4),0 0 24px rgba(46,230,166,.5)!important}
+.ct-btn.active[data-mode=pro]{background:linear-gradient(180deg,#ffd27a,#ffb547)!important;color:#1a1200!important;border-color:#fff1d0;
+  box-shadow:0 0 0 2px rgba(255,181,71,.4),0 0 24px rgba(255,181,71,.5)!important}
+.ct-btn.active small{color:inherit;opacity:.85;font-weight:700}
+.ct-btn.active::after{content:"✓ 선택됨";position:absolute;top:8px;right:10px;font:800 9.5px/1 var(--mono);padding:4px 7px;border-radius:999px;background:rgba(0,0,0,.78);color:#fff}
+/* 퀴즈 난이도 · 칩 · 토글 */
+.chip.active,.chip[aria-pressed=true]{color:#03120d!important;background:linear-gradient(180deg,#3df0b2,#1fc994)!important;border-color:#c9ffe9!important;font-weight:800;
+  box-shadow:0 0 0 2px rgba(46,230,166,.35),0 0 14px rgba(46,230,166,.45)}
+#mbBtn[aria-pressed=true]{background:linear-gradient(180deg,#b3a6ff,#8574f0)!important;color:#120b33!important;border-color:#e4deff!important;box-shadow:0 0 0 2px rgba(157,140,255,.4),0 0 16px rgba(157,140,255,.5)}
+.tbtn[aria-pressed=true]{color:#03120d;background:linear-gradient(180deg,#3df0b2,#1fc994);border-color:#c9ffe9;box-shadow:0 0 12px rgba(46,230,166,.4)}
+.tbtn.play.on{background:linear-gradient(180deg,#ffd27a,#ffb547);border-color:#fff1d0;color:#1a1200;box-shadow:0 0 14px rgba(255,181,71,.5)}
+/* 헤더 · 공부 노트 버튼 */
+.btn-note{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font:700 11.5px/1 var(--sans);padding:7px 12px;border-radius:999px;
+  color:#03120d;background:linear-gradient(180deg,#5fe4ff,#2ec3ea);border:1px solid #d6f8ff;box-shadow:0 0 12px rgba(56,214,245,.35)}
+.btn-note:hover{filter:brightness(1.08)}
+.top-right{align-items:center}
+

@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오빠 전용 공부 노트 · v2026.12.17</title>
+<meta name="version" content="v2026.12.17">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%230c0f15%27/%3E%3Cpath d=%27M4 3h8v10H4z%27 fill=%27%23dfe6f1%27/%3E%3Cpath d=%27M6 6h4M6 8.5h4M6 11h2.5%27 stroke=%27%232ee6a6%27 stroke-width=%271%27/%3E%3C/svg%3E">
+<style>
+/* 오빠 전용 공부 노트 · v2026.12.17 — 외부 CDN/서버/API 키 없음. 모든 메모는 이 브라우저에만 저장돼요. */
+:root{--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+html[data-theme=dark]{--bg:#0c0f15;--panel:#141923;--panel2:#10141c;--line:#252d3b;--line2:#2f3a4d;--txt:#dfe6f1;--dim:#9aa6ba;--mute:#6b7789;
+--cyan:#38d6f5;--em:#2ee6a6;--amber:#ffb547;--red:#ff5d6c;--violet:#9d8cff;--input:#0c1017;--shadow:0 8px 28px rgba(0,0,0,.35);--code:#0a0d12}
+html[data-theme=light]{--bg:#f4f6fa;--panel:#ffffff;--panel2:#f7f9fc;--line:#dfe4ec;--line2:#c9d1de;--txt:#1d2533;--dim:#55627a;--mute:#7a8699;
+--cyan:#0b86a8;--em:#0d8f63;--amber:#a86a00;--red:#c8323f;--violet:#6452d6;--input:#ffffff;--shadow:0 6px 20px rgba(30,40,60,.08);--code:#f1f4f9}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+.app{max-width:1280px;margin:0 auto;padding:18px 18px 26px;display:flex;flex-direction:column;gap:14px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{display:flex;gap:3px;align-items:flex-end;height:26px}
+.logo span{width:5px;border-radius:2px;background:linear-gradient(var(--cyan),var(--em))}
+.logo span:nth-child(1){height:10px}.logo span:nth-child(2){height:22px}.logo span:nth-child(3){height:15px}.logo span:nth-child(4){height:26px}
+.brand-name{font:700 15px/1 var(--mono);letter-spacing:.18em}
+.brand-sub{font-size:11px;color:var(--dim);margin-top:5px;letter-spacing:.04em}
+.top-right{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.badge{font:600 11px/1 var(--mono);padding:7px 10px;border:1px solid var(--line2);border-radius:999px;color:var(--txt);background:var(--panel2)}
+.badge-ver{color:var(--amber);border-color:var(--amber)}
+.btn{cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600;font-size:12.5px;padding:8px 12px;border-radius:8px;
+border:1px solid var(--line2);background:var(--panel2);color:var(--txt);transition:.12s;white-space:nowrap}
+.btn:hover{border-color:var(--cyan)}
+.btn.primary{color:#03120d;background:linear-gradient(180deg,#3df0b2,#1fc994);border-color:#1fc994;font-weight:700}
+.btn.small{padding:6px 9px;font-size:12px;border-radius:7px}
+.btn.danger:hover{border-color:var(--red);color:var(--red)}
+.privacy{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--dim);padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.privacy b{color:var(--em)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search{flex:1;min-width:220px;position:relative}
+.search input{width:100%;padding:10px 12px 10px 34px;border-radius:9px;border:1px solid var(--line2);background:var(--input);outline:none}
+.search input:focus{border-color:var(--cyan)}
+.search::before{content:"⌕";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{cursor:pointer;font-size:13px;font-weight:600;padding:9px 14px;border-radius:999px;border:1px solid var(--line2);background:var(--panel2);color:var(--dim)}
+.tab .cnt{font:600 10.5px var(--mono);margin-left:5px;opacity:.75}
+.tab.active{color:#03120d;background:linear-gradient(180deg,#3df0b2,#1fc994);border-color:#c9ffe9;box-shadow:0 0 0 2px rgba(46,230,166,.35),0 0 16px rgba(46,230,166,.35)}
+html[data-theme=light] .tab.active{color:#fff;background:linear-gradient(180deg,#12a574,#0d8f63);border-color:#0d8f63}
+.main{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:14px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.list{padding:10px;display:flex;flex-direction:column;gap:8px;max-height:calc(100vh - 120px);overflow:auto;position:sticky;top:12px}
+.list-head{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 2px;font:600 10.5px var(--mono);letter-spacing:.14em;color:var(--dim)}
+.item{cursor:pointer;text-align:left;width:100%;border:1px solid var(--line);border-radius:9px;background:var(--panel2);padding:11px 12px;display:block;transition:.12s}
+.item:hover{border-color:var(--line2)}
+.item.active{border:2px solid var(--em);box-shadow:0 0 0 2px rgba(46,230,166,.25);padding:10px 11px}
+.item .t{font-weight:700;font-size:13.5px;line-height:1.4;display:flex;gap:6px}
+.item .ex{font-size:12px;color:var(--dim);margin-top:5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .m{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:7px;font-size:11px;color:var(--mute)}
+.cat{font:700 10px var(--mono);letter-spacing:.04em;padding:3px 6px;border-radius:4px;border:1px solid var(--line2)}
+.c-mastering{color:var(--em);border-color:var(--em)}
+.c-coding{color:var(--cyan);border-color:var(--cyan)}
+.c-music{color:var(--amber);border-color:var(--amber)}
+.c-electric{color:var(--violet);border-color:var(--violet)}
+.empty{padding:26px 12px;text-align:center;color:var(--dim);font-size:13px;line-height:1.6}
+.editor{padding:18px;display:flex;flex-direction:column;gap:12px;min-height:520px}
+.ed-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ed-top .sp{flex:1}
+.title{width:100%;font-size:21px;font-weight:750;padding:8px 4px;border:0;border-bottom:1px solid var(--line);background:transparent;outline:none}
+.title:focus{border-color:var(--cyan)}
+.meta-row{display:flex;gap:8px;flex-wrap:wrap}
+.meta-row select,.meta-row input{padding:8px 10px;border-radius:8px;border:1px solid var(--line2);background:var(--input);font-size:13px;outline:none}
+.meta-row input{flex:1;min-width:180px}
+.meta-row select:focus,.meta-row input:focus{border-color:var(--cyan)}
+.body{width:100%;min-height:420px;resize:vertical;padding:14px;border-radius:9px;border:1px solid var(--line2);background:var(--input);
+font-size:14.5px;line-height:1.8;outline:none;white-space:pre-wrap}
+.body:focus{border-color:var(--cyan)}
+.view-toggle{display:inline-flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden}
+.view-toggle button{cursor:pointer;border:0;background:var(--panel2);padding:7px 11px;font-size:12px;font-weight:600;color:var(--dim)}
+.view-toggle button.active{background:var(--cyan);color:#03120d}
+html[data-theme=light] .view-toggle button.active{color:#fff}
+.preview{min-height:420px;padding:6px 14px 14px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);font-size:14.5px;line-height:1.8}
+.preview h1,.preview h2,.preview h3{line-height:1.4;margin:16px 0 6px}
+.preview h1{font-size:20px}.preview h2{font-size:17.5px;color:var(--em)}.preview h3{font-size:15.5px;color:var(--cyan)}
+.preview p{margin:6px 0}.preview ul,.preview ol{margin:6px 0;padding-left:22px}.preview li{margin:3px 0}
+.preview code{font-family:var(--mono);font-size:.9em;background:var(--code);border:1px solid var(--line);padding:1px 5px;border-radius:4px}
+.preview hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.preview blockquote{margin:8px 0;padding:6px 12px;border-left:3px solid var(--amber);color:var(--dim)}
+.preview table{border-collapse:collapse;margin:8px 0;font-size:13.5px}.preview td,.preview th{border:1px solid var(--line2);padding:5px 9px;text-align:left}
+.ed-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--mute)}
+.hidden{display:none!important}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.2s;background:#03120d;color:#5dffc4;
+border:1px solid #2ee6a6;padding:10px 18px;border-radius:999px;font-weight:700;font-size:13.5px;box-shadow:0 6px 24px rgba(0,0,0,.35);z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.footer{text-align:center;font-size:12.5px;color:var(--dim);padding:6px 0 0;line-height:1.7}
+.footer b{color:var(--amber);font-family:var(--mono)}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:40;padding:16px}
+.modal{background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:20px;max-width:420px;width:100%;box-shadow:var(--shadow)}
+.modal h3{margin:0 0 8px;font-size:16px}.modal p{margin:0 0 16px;color:var(--dim);font-size:13.5px;line-height:1.6}
+.modal .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+@media (max-width:860px){.main{grid-template-columns:1fr}.list{position:static;max-height:340px}.topbar{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div>
+        <div class="brand-name">오빠 전용 공부 노트</div>
+        <div class="brand-sub">YTK ENTERTAINMENT · 오픈유어마인드 · Personal Study Notebook</div>
+      </div>
+    </div>
+    <div class="top-right">
+      <a class="btn" id="backBtn" href="../">← 마스터링 아카데미</a>
+      <span class="badge badge-ver">v2026.12.17</span>
+      <button class="btn" id="themeBtn" type="button" aria-label="밝은/어두운 화면 전환">☀ 밝은 화면</button>
+    </div>
+  </header>
+
+  <div class="privacy">🔒 <span><b>비공개 저장</b> · 모든 메모는 오빠 기기 브라우저에만 저장되며 외부 서버로 전송되지 않습니다. (인터넷 연결 없이도 사용 가능 · 결제 없음)</span></div>
+
+  <div class="toolbar">
+    <div class="search"><input id="search" type="search" placeholder="제목 · 내용 · 태그 검색" aria-label="메모 검색"></div>
+    <button class="btn primary" id="newBtn" type="button">＋ 새 메모</button>
+    <button class="btn" id="expJson" type="button" title="모든 메모를 백업 파일(.json)로 저장">⬇ 전체 백업 (.json)</button>
+    <button class="btn" id="expMd" type="button" title="모든 메모를 하나의 문서(.md)로 저장">⬇ 전체 문서 (.md)</button>
+    <button class="btn" id="impBtn" type="button">⬆ 백업 불러오기</button>
+    <input type="file" id="impFile" accept=".json,application/json" class="hidden">
+  </div>
+
+  <nav class="tabs" id="tabs" aria-label="카테고리"></nav>
+
+  <div class="main">
+    <aside class="panel list" id="list"><div class="list-head"><span>NOTES</span><span id="listCount"></span></div></aside>
+    <section class="panel editor" id="editor"></section>
+  </div>
+
+  <footer class="footer">
+    <div>YTK ENTERTAINMENT · 오픈유어마인드 · 오빠 전용 공부 노트 · <b>v2026.12.17</b></div>
+    <div>브라우저 기록(데이터)을 지우면 메모도 함께 지워질 수 있어요. 가끔 <b style="color:inherit">전체 백업 (.json)</b>으로 파일을 저장해 두시면 안전해요.</div>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* 오빠 전용 공부 노트 · v2026.12.17 */
+(function(){
+"use strict";
+var VERSION="v2026.12.17";
+var KEY="ytk_study_note_v1", TKEY="ytk_study_note_theme";
+var CATS=[
+ {id:"mastering",name:"마스터링 공부"},
+ {id:"coding",name:"코딩 기초"},
+ {id:"music",name:"음악·개선 메모"},
+ {id:"electric",name:"전기기능사"}
+];
+var SEED=[
+{id:"seed_master_terms",cat:"mastering",pinned:true,title:"필수 전문용어 & 수치 레퍼런스 (기초→중급→고급)",tags:["용어","LUFS","EQ","레퍼런스"],body:
+"# 필수 전문용어 & 수치 레퍼런스\n\n"+
+"## LEVEL 1 · 초급 (음량 · 페이드 · 기본 EQ)\n"+
+"- **Gain (게인)**: 소리의 크기를 올리거나 내리는 조절. 음색은 그대로 두고 크기만 바꿈.\n"+
+"- **Fade In / Fade Out (페이드 인·아웃)**: 곡의 처음을 서서히 키우거나, 끝을 서서히 줄여 자연스럽게 마무리.\n"+
+"- **Low Cut / HPF (하이패스 필터)**: 아주 낮은 저역을 잘라내는 필터. 마스터링에서는 보통 **20~35 Hz** 아래의 불필요한 진동(럼블)만 정리.\n"+
+"- **EQ (이퀄라이저)**: 주파수 대역별로 소리를 키우거나 줄이는 도구.\n"+
+"  - **60~120 Hz**: 저음 (킥·베이스의 무게감)\n"+
+"  - **250~500 Hz**: 먹먹함(Mud) — 너무 많으면 답답하게 들림\n"+
+"  - **2~4 kHz**: 보컬 존재감(Presence) — 가사 전달력\n"+
+"  - **10~12 kHz**: Air (공기감) — 심벌·숨소리의 반짝임\n"+
+"\n"+
+"## LEVEL 2 · 중급 (컴프레서 · 리미터 · 스테레오)\n"+
+"- **Compressor (컴프레서)**: 큰 소리를 눌러 작은 소리와의 차이를 줄여 소리를 단단하고 고르게 만듦.\n"+
+"  - **Threshold (스레숄드)**: 압축이 시작되는 기준 크기\n"+
+"  - **Ratio (레이시오)**: 기준을 넘은 소리를 얼마나 누를지 (예: 2:1, 4:1)\n"+
+"  - **Attack (어택)**: 압축이 걸리기 시작하는 속도 — 빠르면 펀치감이 줄고, 느리면 앞부분(트랜지언트)이 살아남\n"+
+"  - **Release (릴리즈)**: 압축이 풀리는 속도 — 곡의 템포와 호흡에 맞춤\n"+
+"  - **GR (Gain Reduction)**: 실제로 눌린 양(dB). 마스터링에서는 보통 1~3 dB 정도로 살짝.\n"+
+"- **Limiter (리미터)**: 정해진 천장(Ceiling) 위로 소리가 절대 못 올라가게 막는 최종 안전장치. 음압을 올릴 때 사용.\n"+
+"- **Gain Match (게인 매치)**: 비교하는 두 소리의 체감 음량을 똑같이 맞춰, '커져서 좋아 보이는 착각'을 없애는 기능.\n"+
+"- **Stereo Width (스테레오 폭)**: 소리가 좌우로 퍼지는 넓이. 너무 넓히면 가운데(보컬)가 얇아질 수 있음.\n"+
+"- **Correlation (상관도/위상계)**: -1 ~ +1. +1에 가까우면 모노에 가깝고, 0 근처면 넓음, 마이너스로 가면 모노에서 소리가 사라질 위험.\n"+
+"\n"+
+"## LEVEL 3 · 고급 (멀티밴드 · LUFS · True Peak)\n"+
+"- **LUFS (Loudness Units Full Scale)**: 사람이 느끼는 평균 음량 단위.\n"+
+"  - 스트리밍 기준: 약 **-14 LUFS** (유튜브·스포티파이 계열)\n"+
+"  - 상업 음압(K-POP·EDM 등): 약 **-9 ~ -7 LUFS**\n"+
+"- **True Peak (트루 피크, dBTP)**: 재생 기기에서 실제로 생길 수 있는 순간 최대치.\n"+
+"  - 스트리밍: **-1.0 dBTP** 이하 / 상업 음압: **-0.3 dBTP** 이하 권장\n"+
+"- **LRA (Loudness Range)**: 곡 안에서 조용한 부분과 큰 부분의 차이(다이내믹 폭).\n"+
+"- **Multiband Compressor (멀티밴드 컴프레서)**: 저·중·고역을 나눠 대역별로 따로 압축.\n"+
+"- **Dynamic EQ (다이내믹 EQ)**: 특정 대역이 기준보다 커질 때만 EQ가 작동.\n"+
+"- **Saturation (새추레이션)**: 배음을 살짝 더해 따뜻하고 두툼한 질감.\n"+
+"- **Soft Clipping (소프트 클리핑)**: 피크를 부드럽게 깎아 리미터가 덜 힘들게 하고 음압을 확보.\n"+
+"\n"+
+"## LEVEL 4 · 전문가 (분석 · 다이내믹 · 최종 마스터링)\n"+
+"- **RTA / Spectrum (주파수 분석)**: 어느 대역이 많고 적은지 눈으로 확인.\n"+
+"- **Mid/Side EQ (미드/사이드 EQ)**: 가운데(Mid)와 양옆(Side)을 따로 EQ. 예: 저음은 가운데로 모으고 양옆 고역만 살짝 열기.\n"+
+"- **Transient Shaper (트랜지언트 셰이퍼)**: 소리의 첫 타격감(앞부분)을 강조하거나 부드럽게.\n"+
+"- **Dithering (디더링)**: 비트 수를 줄일 때(예: 32-bit → 16-bit) 생기는 거친 잡음을 아주 작은 노이즈로 덮어 자연스럽게 만드는 마지막 처리.\n"+
+"- **최종 포맷**: 작업은 보통 **44.1 kHz / 24-bit** 기준으로 정리하고, CD용 16-bit로 내보낼 때 디더링 적용.\n"+
+"\n"+
+"> 수치는 '기준점'이에요. 장르와 곡의 느낌에 따라 조금씩 달라질 수 있어요."},
+
+{id:"seed_gainmatch_earphone",cat:"mastering",pinned:false,title:"Gain Match & 이어폰 기준 가이드",tags:["Gain Match","이어폰","AKG","교차검증"],body:
+"# Gain Match란?\n\n"+
+"사람 귀는 **소리만 커져도 \"음질이 좋아졌다!\"고 착각**해요.\n"+
+"원본(-16 LUFS)과 리미터를 건 소리(-8 LUFS)를 그냥 비교하면, 큰 쪽이 무조건 좋아 들려요.\n\n"+
+"**Gain Match**는 두 소리의 **체감 음량을 똑같이 맞춰 놓고 비교**하는 스위치예요.\n"+
+"볼륨 착각을 빼고, 순수하게 *음색 · 펀치감 · 공간감*이 정말 좋아졌는지 냉정하게 들을 수 있어요.\n\n"+
+"## 비교할 때의 습관\n"+
+"1. 먼저 GAIN MATCH를 켜고 A(원본) ↔ B(마스터링)를 번갈아 듣기\n"+
+"2. 그다음 GAIN MATCH를 끄고 '실제 크기 차이'도 확인하기\n"+
+"3. 선택한 버튼 색이 바뀌는지 화면으로 확인하며 비교하기\n\n"+
+"# 어떤 이어폰을 기준으로 할까?\n\n"+
+"## 1단계 · 메인 기준: 유선 중저가 AKG 이어폰\n"+
+"- 비싼 장비 없이도 기준을 잡을 수 있어요.\n"+
+"- 같은 이어폰으로 **내가 잘 아는 좋은 프로 음원(레퍼런스 곡)** 을 먼저 듣고, 그 밸런스를 기준점으로 기억하기.\n"+
+"- 확인 포인트: 저음이 뭉개지지 않는지, 보컬이 또렷한지, 고음이 따갑지 않은지.\n\n"+
+"## 2단계 · 교차 검증 (Translation Check)\n"+
+"- **에어팟 프로**: 보컬과 중역 밸런스 확인에 좋음.\n"+
+"- **갤럭시 버즈 등 무선 이어폰**: 저음·고음 밸런스 확인.\n"+
+"- **중저가 이어폰**: 소리가 약한 기기에서도 보컬과 멜로디가 묻히지 않는지 확인하는 최종 합격선.\n"+
+"- **스마트폰 스피커 / 모노**: 저음 없이도 곡이 살아 있는지 확인.\n\n"+
+"> 핵심은 특정 브랜드가 아니라, **어떤 기기에서 들어도 무너지지 않는 정확한 기준**을 세우는 것이에요.\n\n"+
+"## 나의 청취 메모\n"+
+"- 메인 기준 기기: \n"+
+"- 레퍼런스 곡: \n"+
+"- 느낀 점: "},
+
+{id:"seed_coding_basics",cat:"coding",pinned:false,title:"기초 1단계: 웹사이트를 이루는 4가지 파일",tags:["HTML","CSS","JS","기초"],body:
+"# 웹사이트를 이루는 4가지 파일\n\n"+
+"마스터링 아카데미 사이트는 딱 4가지 조각으로 움직여요.\n\n"+
+"## 1. index.html — 뼈대\n"+
+"- 화면에 **무엇이 놓일지** 적는 설계도.\n"+
+"- 제목, 재생 버튼, 10초 구간 버튼, 유튜브 링크 같은 요소가 여기 있어요.\n"+
+"- 예: \`<button>▶</button>\` 처럼 태그(<>)로 요소를 적어요.\n\n"+
+"## 2. styles.css — 디자인 (옷)\n"+
+"- 뼈대에 입히는 옷. 배경색, 버튼 테두리, 글자 크기, 모바일 배치를 정해요.\n"+
+"- 예: \`.card.active { background: green; }\` → '선택된 카드'의 배경을 초록으로.\n"+
+"- 이번에 '선택한 버튼 색이 확연히 바뀌게' 고친 것도 주로 이 파일이에요.\n\n"+
+"## 3. app.js — 동작 (두뇌)\n"+
+"- \"버튼을 누르면 소리가 나고, A/B를 누르면 재생 위치를 유지한 채 다른 음원으로 바꿔라\" 같은 규칙.\n"+
+"- 선택된 버튼에 \`active\` 라는 표시(클래스)를 붙이면, CSS가 그 버튼을 색칠해요.\n\n"+
+"## 4. audio/ · data/ — 재료 창고\n"+
+"- 10초짜리 MP3 파일과 곡 제목·LUFS 수치 같은 데이터만 모아둔 폴더.\n"+
+"- 나중에 발라드·K-POP·CCM 곡을 추가할 때는 코드 전체를 고치기보다 이 창고에 재료를 추가하는 방식이에요.\n\n"+
+"# 공개 저장소에 API 키·비밀번호를 올리면 안 되는 이유\n\n"+
+"- **API 키 · 시크릿 키 · 토큰**은 계정이나 결제에 접속할 수 있는 '열쇠(비밀번호)'예요.\n"+
+"- 공개(Public) 저장소에 올라가면 누구나 볼 수 있고, 남의 사용량 요금이 내 카드로 나가거나 저장소가 망가질 수 있어요.\n"+
+"- 비밀번호가 담긴 파일(예: \`.env\`)은 올리지 않기.\n"+
+"- 마스터링 아카데미와 이 공부 노트는 순수 HTML/CSS/JS라서 **비밀 키가 하나도 없어요.** 그래서 공개해도 안전해요.\n\n"+
+"## 오늘 배운 것 메모\n"+
+"- "},
+
+{id:"seed_improve_memo",cat:"music",pinned:true,title:"마스터링 아카데미 개선 아이디어 메모장",tags:["개선","아이디어","마스터링 아카데미"],body:
+"# 마스터링 아카데미 개선 아이디어 메모장\n\n"+
+"사용하면서 불편하거나 개선할 점을 여기에 모아 두었다가, 한 번에 고치는 방향으로 진행해요.\n\n"+
+"## 지금까지 나온 아이디어\n"+
+"- [x] **선택한 버튼 색상 강조** — 누른 버튼이 선명한 색으로 채워지고 '선택됨' 표시가 보이게 (v2026.12.17 반영)\n"+
+"- [x] **내 공부 노트 연결** — 마스터링 아카데미 상단에 '내 공부 노트' 버튼 (v2026.12.17 반영)\n"+
+"- [ ] **유선 AKG 기준 + 에어팟 프로 교차검증 가이드** — 기준 장비 체크 가이드로 안내\n"+
+"- [ ] **귀 트이기 챌린지 성공 임팩트** — 성공했을 때만 세련된 효과와 짧은 효과음\n"+
+"- [ ] **목표 스펙(-14 LUFS) 달성 미션** — 게임처럼 성취감 주기\n"+
+"- [ ] **초보자가 덜 당황하도록** — 맨 위 3단계 안내 또는 '왕초보 간편 보기'\n"+
+"- [ ] **6개 장르 팩 확장** — 발라드 · K-POP · CCM · 어쿠스틱 · EDM · 팝 (각 1분, 10초×6구간)\n"+
+"- [ ] **홍보** — 'A와 B 중 진짜 상업 마스터링은?' 같은 귀 테스트 쇼츠\n"+
+"- [ ] **전용 마스터링 툴 연동** — 완곡 마스터링·다운로드는 나중에 개인 전용 프로그램에 적용\n"+
+"- [ ] 구독/결제(10초 무료 · 1분 결제)는 수요를 먼저 확인한 뒤 검토\n\n"+
+"## 새로 발견한 점 (직접 적어 주세요)\n"+
+"- \n"+
+"- "},
+
+{id:"seed_electric",cat:"electric",pinned:false,title:"전기기능사 공부 메모 시작",tags:["전기기능사","공부"],body:
+"# 전기기능사 공부 메모\n\n"+
+"이론을 차분히 공부하면서 중요한 공식과 헷갈리는 부분을 여기에 정리해요.\n\n"+
+"## 공부 순서 메모\n"+
+"- 이론 교재로 먼저 개념 정리 → 노트 필기 → 문제 풀이 → 영상은 복습용\n\n"+
+"## 오늘 공부한 내용\n"+
+"- 날짜: \n"+
+"- 단원: \n"+
+"- 핵심 내용: \n\n"+
+"## 공식 정리\n"+
+"- \n\n"+
+"## 헷갈리거나 물어볼 것\n"+
+"- \n\n"+
+"## 오답 노트\n"+
+"- "}
+];
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function now(){return new Date().toISOString()}
+function fmtDate(iso){try{var d=new Date(iso);var p=function(n){return (n<10?"0":"")+n};return d.getFullYear()+"."+p(d.getMonth()+1)+"."+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes())}catch(e){return ""}}
+function catName(id){for(var i=0;i<CATS.length;i++)if(CATS[i].id===id)return CATS[i].name;return "기타"}
+function uid(){return "n_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,7)}
+
+var state={notes:[],tab:"all",q:"",sel:null,preview:false};
+
+function seedNotes(){var t=now();return SEED.map(function(s){return {id:s.id,cat:s.cat,title:s.title,body:s.body,tags:s.tags.slice(),pinned:!!s.pinned,created:t,updated:t,starter:true}})}
+function normalize(n){return {id:String(n.id||uid()),cat:CATS.some(function(c){return c.id===n.cat})?n.cat:"music",title:String(n.title||""),body:String(n.body||""),
+ tags:Array.isArray(n.tags)?n.tags.map(String):String(n.tags||"").split(",").map(function(x){return x.trim()}).filter(Boolean),pinned:!!n.pinned,
+ created:n.created||now(),updated:n.updated||now(),starter:!!n.starter}}
+function load(){
+ try{var raw=localStorage.getItem(KEY);if(raw){var d=JSON.parse(raw);if(d&&Array.isArray(d.notes)){state.notes=d.notes.map(normalize);return}}}catch(e){}
+ state.notes=seedNotes();save();
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({version:VERSION,saved:now(),notes:state.notes}))}catch(e){toast("저장 공간이 부족해요. 백업 후 정리해 주세요.")}}
+
+/* theme */
+function applyTheme(t){document.documentElement.setAttribute("data-theme",t);$("themeBtn").textContent=t==="dark"?"☀ 밝은 화면":"🌙 어두운 화면"}
+function initTheme(){var t="dark";try{t=localStorage.getItem(TKEY)||"dark"}catch(e){}applyTheme(t)}
+
+/* toast */
+var toastTimer=null;
+function toast(msg){var el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove("show")},1600)}
+
+/* filtering */
+function matches(n){
+ if(state.tab!=="all"&&n.cat!==state.tab)return false;
+ var q=state.q.trim().toLowerCase(); if(!q)return true;
+ return (n.title+" "+n.body+" "+n.tags.join(" ")+" "+catName(n.cat)).toLowerCase().indexOf(q)>=0;
+}
+function visible(){return state.notes.filter(matches).sort(function(a,b){if(a.pinned!==b.pinned)return a.pinned?-1:1;return (b.updated||"").localeCompare(a.updated||"")})}
+function getNote(id){for(var i=0;i<state.notes.length;i++)if(state.notes[i].id===id)return state.notes[i];return null}
+
+function renderTabs(){
+ var all=[{id:"all",name:"전체 보기"}].concat(CATS);
+ $("tabs").innerHTML=all.map(function(c){var cnt=c.id==="all"?state.notes.length:state.notes.filter(function(n){return n.cat===c.id}).length;
+  return '<button type="button" class="tab'+(state.tab===c.id?' active':'')+'" data-tab="'+c.id+'" aria-pressed="'+(state.tab===c.id)+'">'+esc(c.name)+'<span class="cnt">'+cnt+'</span></button>'}).join("");
+}
+function excerpt(b){return b.replace(/\*\*/g,'').replace(/`/g,'').replace(/^\s*(#{1,3}|>|[-*]|\d+[.)])\s*/gm,'').replace(/\s+/g,' ').trim().slice(0,90)}
+function renderList(){
+ var v=visible(); var h='<div class="list-head"><span>NOTES</span><span id="listCount">'+v.length+'개</span></div>';
+ if(!v.length) h+='<div class="empty">메모가 없어요.<br>＋ 새 메모를 눌러 적어 보세요.</div>';
+ h+=v.map(function(n){return '<button type="button" class="item'+(n.id===state.sel?' active':'')+'" data-id="'+esc(n.id)+'">'+
+  '<div class="t">'+(n.pinned?'<span title="고정됨">📌</span>':'')+'<span>'+esc(n.title||"(제목 없음)")+'</span></div>'+
+  '<div class="ex">'+esc(excerpt(n.body))+'</div>'+
+  '<div class="m"><span class="cat c-'+n.cat+'">'+esc(catName(n.cat))+'</span>'+n.tags.slice(0,3).map(function(t){return '<span>#'+esc(t)+'</span>'}).join("")+'</div></button>'}).join("");
+ $("list").innerHTML=h;
+}
+/* tiny markdown renderer (safe: escapes HTML first) */
+function inline(s){return s.replace(/\`([^\`]+)\`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')}
+function md(src){
+ var lines=esc(src).split(/\r?\n/),out=[],list=null;
+ function closeList(){if(list){out.push(list==="ol"?"</ol>":"</ul>");list=null}}
+ for(var i=0;i<lines.length;i++){var L=lines[i],m;
+  if(/^\s*\|.*\|\s*$/.test(L)){closeList();var rows=[];while(i<lines.length&&/^\s*\|.*\|\s*$/.test(lines[i])){rows.push(lines[i]);i++}i--;
+   out.push("<table>"+rows.filter(function(r){return !/^\s*\|[\s:\-|]+\|\s*$/.test(r)}).map(function(r,k){var c=r.trim().replace(/^\||\|$/g,"").split("|");return "<tr>"+c.map(function(x){return k===0?"<th>"+inline(x.trim())+"</th>":"<td>"+inline(x.trim())+"</td>"}).join("")+"</tr>"}).join("")+"</table>");continue}
+  if((m=/^(#{1,3})\s+(.*)$/.exec(L))){closeList();out.push("<h"+m[1].length+">"+inline(m[2])+"</h"+m[1].length+">");continue}
+  if(/^\s*(-{3,}|\*{3,})\s*$/.test(L)){closeList();out.push("<hr>");continue}
+  if((m=/^\s*>\s?(.*)$/.exec(L))){closeList();out.push("<blockquote>"+inline(m[1])+"</blockquote>");continue}
+  if((m=/^\s*[-*]\s+(.*)$/.exec(L))){if(list!=="ul"){closeList();out.push("<ul>");list="ul"}
+   var t=m[1],box="";var cb=/^\[( |x|X)\]\s*(.*)$/.exec(t);if(cb){box=cb[1]===" "?"☐ ":"☑ ";t=cb[2]}
+   out.push("<li>"+box+inline(t)+"</li>");continue}
+  if((m=/^\s*\d+[.)]\s+(.*)$/.exec(L))){if(list!=="ol"){closeList();out.push("<ol>");list="ol"}out.push("<li>"+inline(m[1])+"</li>");continue}
+  closeList(); if(L.trim()==="")continue; out.push("<p>"+inline(L)+"</p>");
+ }
+ closeList(); return out.join("\n");
+}
+function renderEditor(){
+ var n=getNote(state.sel); var ed=$("editor");
+ if(!n){ed.innerHTML='<div class="empty" style="margin:auto">왼쪽에서 메모를 고르거나,<br>＋ 새 메모를 눌러 시작하세요.</div>';return}
+ ed.innerHTML=
+  '<div class="ed-top">'+
+   '<button type="button" class="btn small" id="pinBtn">'+(n.pinned?'📌 고정 해제':'📌 고정')+'</button>'+
+   '<div class="view-toggle"><button type="button" id="editMode" class="'+(state.preview?'':'active')+'">편집</button><button type="button" id="prevMode" class="'+(state.preview?'active':'')+'">보기</button></div>'+
+   '<span class="sp"></span>'+
+   '<button type="button" class="btn small primary" id="copyBtn">⧉ 복사</button>'+
+   '<button type="button" class="btn small" id="txtBtn">.txt 저장</button>'+
+   '<button type="button" class="btn small" id="mdBtn">.md 저장</button>'+
+   '<button type="button" class="btn small danger" id="delBtn">삭제</button>'+
+  '</div>'+
+  '<input class="title" id="titleIn" value="'+esc(n.title)+'" placeholder="제목" maxlength="200">'+
+  '<div class="meta-row"><select id="catIn" aria-label="카테고리">'+CATS.map(function(c){return '<option value="'+c.id+'"'+(c.id===n.cat?' selected':'')+'>'+esc(c.name)+'</option>'}).join("")+'</select>'+
+  '<input id="tagIn" value="'+esc(n.tags.join(", "))+'" placeholder="태그 (쉼표로 구분)"></div>'+
+  (state.preview?'<div class="preview" id="preview">'+md(n.body)+'</div>':'<textarea class="body" id="bodyIn" placeholder="여기에 공부한 내용이나 메모를 적어 주세요." spellcheck="false">'+esc(n.body)+'</textarea>')+
+  '<div class="ed-foot"><span>'+(n.starter?'기본 제공 참고 노트 · 자유롭게 고치거나 복사할 수 있어요':'내가 만든 메모')+'</span><span id="stamp">마지막 수정 '+fmtDate(n.updated)+' · '+n.body.length+'자</span></div>';
+ $("pinBtn").onclick=function(){n.pinned=!n.pinned;n.updated=now();save();renderAll()};
+ $("editMode").onclick=function(){state.preview=false;renderEditor()};
+ $("prevMode").onclick=function(){state.preview=true;renderEditor()};
+ $("copyBtn").onclick=function(){copyText(plain(n))};
+ $("txtBtn").onclick=function(){download(safeName(n.title)+".txt",plain(n),"text/plain;charset=utf-8")};
+ $("mdBtn").onclick=function(){download(safeName(n.title)+".md",mdOf(n),"text/markdown;charset=utf-8")};
+ $("delBtn").onclick=function(){confirmBox("메모를 삭제할까요?","'"+(n.title||"제목 없음")+"' 메모가 삭제돼요. 되돌릴 수 없으니 필요하면 먼저 백업해 주세요.",function(){
+   state.notes=state.notes.filter(function(x){return x.id!==n.id});save();var v=visible();state.sel=v.length?v[0].id:null;renderAll();toast("삭제했어요")})};
+ $("titleIn").oninput=function(){n.title=this.value;touch(n)};
+ $("catIn").onchange=function(){n.cat=this.value;touch(n);renderTabs();renderList()};
+ $("tagIn").oninput=function(){n.tags=this.value.split(",").map(function(x){return x.trim().replace(/^#/,"")}).filter(Boolean);touch(n)};
+ var b=$("bodyIn"); if(b)b.oninput=function(){n.body=this.value;touch(n)};
+}
+function touch(n){n.updated=now();save();var s=$("stamp");if(s)s.textContent="마지막 수정 "+fmtDate(n.updated)+" · "+n.body.length+"자";renderList()}
+function renderAll(){renderTabs();renderList();renderEditor()}
+
+/* text helpers */
+function plain(n){return (n.title||"")+"\n["+catName(n.cat)+"]"+(n.tags.length?"  #"+n.tags.join(" #"):"")+"\n\n"+(n.body||"")+"\n"}
+function mdOf(n){return "# "+(n.title||"제목 없음")+"\n\n- 카테고리: "+catName(n.cat)+"\n"+(n.tags.length?"- 태그: "+n.tags.join(", ")+"\n":"")+"- 마지막 수정: "+fmtDate(n.updated)+"\n\n"+(n.body||"")+"\n"}
+function safeName(t){return ((t||"메모").replace(/[\\\/:*?"<>|]+/g,"_").trim().slice(0,60))+"_v2026.12.17"}
+function copyText(text){
+ function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
+  var ok=false;try{ok=document.execCommand("copy")}catch(e){}document.body.removeChild(ta);toast(ok?"복사됨!":"복사하지 못했어요. 본문을 직접 선택해 복사해 주세요.")}
+ if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext){navigator.clipboard.writeText(text).then(function(){toast("복사됨!")},fallback)}else fallback();
+}
+function download(name,text,type){var blob=new Blob(["\ufeff"+text],{type:type});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);toast(name+" 저장")}
+function today(){var d=new Date(),p=function(n){return (n<10?"0":"")+n};return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())}
+
+/* confirm modal */
+function confirmBox(title,msg,onOk){
+ var bg=document.createElement("div");bg.className="modal-bg";
+ bg.innerHTML='<div class="modal" role="dialog" aria-modal="true"><h3>'+esc(title)+'</h3><p>'+esc(msg)+'</p><div class="row"><button type="button" class="btn" data-x="no">취소</button><button type="button" class="btn danger" data-x="ok" style="border-color:var(--red);color:var(--red)">삭제</button></div></div>';
+ document.body.appendChild(bg);
+ bg.onclick=function(e){var b=e.target.closest("[data-x]");if(e.target===bg||(b&&b.dataset.x==="no")){bg.remove();return}if(b&&b.dataset.x==="ok"){bg.remove();onOk()}};
+}
+function chooseBox(title,msg,opts){
+ var bg=document.createElement("div");bg.className="modal-bg";
+ bg.innerHTML='<div class="modal" role="dialog" aria-modal="true"><h3>'+esc(title)+'</h3><p>'+esc(msg)+'</p><div class="row">'+opts.map(function(o,i){return '<button type="button" class="btn'+(o.primary?' primary':'')+'" data-i="'+i+'">'+esc(o.label)+'</button>'}).join("")+'</div></div>';
+ document.body.appendChild(bg);
+ bg.onclick=function(e){var b=e.target.closest("[data-i]");if(e.target===bg){bg.remove();return}if(b){bg.remove();opts[+b.dataset.i].fn()}};
+}
+
+/* actions */
+function newNote(){var t=now();var n={id:uid(),cat:state.tab!=="all"?state.tab:"music",title:"",body:"",tags:[],pinned:false,created:t,updated:t,starter:false};
+ state.notes.push(n);state.sel=n.id;state.q="";$("search").value="";state.preview=false;save();renderAll();$("titleIn").focus();toast("새 메모를 만들었어요")}
+function exportJson(){download("오빠_전용_공부노트_백업_"+today()+"_v2026.12.17.json",JSON.stringify({app:"오빠 전용 공부 노트",version:VERSION,exported:now(),notes:state.notes},null,2),"application/json")}
+function exportMd(){var order=CATS.map(function(c){return c.id});var ns=state.notes.slice().sort(function(a,b){return order.indexOf(a.cat)-order.indexOf(b.cat)});
+ var out="# 오빠 전용 공부 노트 · "+VERSION+"\n\n내보낸 날짜: "+fmtDate(now())+"\n";var last=null;
+ ns.forEach(function(n){if(n.cat!==last){out+="\n\n---\n\n# ▣ "+catName(n.cat)+"\n";last=n.cat}out+="\n## "+(n.pinned?"📌 ":"")+(n.title||"제목 없음")+"\n\n"+(n.tags.length?"태그: "+n.tags.join(", ")+"\n\n":"")+(n.body||"")+"\n"});
+ download("오빠_전용_공부노트_전체_"+today()+"_v2026.12.17.md",out,"text/markdown;charset=utf-8")}
+function importJson(file){
+ var r=new FileReader();
+ r.onload=function(){var d;try{d=JSON.parse(String(r.result).replace(/^\ufeff/,""))}catch(e){toast("백업 파일(.json)을 읽을 수 없어요");return}
+  var arr=Array.isArray(d)?d:(d&&Array.isArray(d.notes)?d.notes:null); if(!arr){toast("공부 노트 백업 형식이 아니에요");return}
+  var inc=arr.map(normalize);
+  chooseBox("백업 불러오기","백업 파일에 메모 "+inc.length+"개가 있어요. 어떻게 불러올까요?",[
+   {label:"취소",fn:function(){}},
+   {label:"합치기 (같은 메모는 최신 것으로)",primary:true,fn:function(){var map={};state.notes.forEach(function(n){map[n.id]=n});
+     inc.forEach(function(n){if(!map[n.id]||(n.updated||"")>=(map[n.id].updated||""))map[n.id]=n});state.notes=Object.keys(map).map(function(k){return map[k]});save();state.sel=visible().length?visible()[0].id:null;renderAll();toast("백업을 합쳤어요")}},
+   {label:"모두 바꾸고 불러오기",fn:function(){state.notes=inc;save();state.sel=visible().length?visible()[0].id:null;renderAll();toast("백업으로 바꿨어요")}}
+  ])};
+ r.readAsText(file);
+}
+
+function bind(){
+ $("tabs").onclick=function(e){var b=e.target.closest("[data-tab]");if(!b)return;state.tab=b.dataset.tab;var v=visible();if(!v.some(function(n){return n.id===state.sel}))state.sel=v.length?v[0].id:null;renderAll()};
+ $("list").onclick=function(e){var b=e.target.closest("[data-id]");if(!b)return;state.sel=b.dataset.id;renderList();renderEditor()};
+ $("search").oninput=function(){state.q=this.value;var v=visible();if(!v.some(function(n){return n.id===state.sel}))state.sel=v.length?v[0].id:null;renderList();renderEditor()};
+ $("newBtn").onclick=newNote;
+ $("expJson").onclick=exportJson; $("expMd").onclick=exportMd;
+ $("impBtn").onclick=function(){$("impFile").click()};
+ $("impFile").onchange=function(){if(this.files&&this.files[0])importJson(this.files[0]);this.value=""};
+ $("themeBtn").onclick=function(){var t=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";applyTheme(t);try{localStorage.setItem(TKEY,t)}catch(e){}};
+ if(location.protocol==="file:") $("backBtn").href="https://bluestone1903-ship-it.github.io/mastering-academy/";
+}
+
+initTheme(); load(); bind();
+var first=visible(); state.sel=first.length?first[0].id:null; renderAll();
+})();
+</script>
+</body>
+</html>

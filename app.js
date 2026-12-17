@@ -111,11 +111,12 @@ function select(pid,noUI){
  if(S.ctx){var t=S.ctx.currentTime; IDS.forEach(function(id){var g=S.gains[id];if(!g)return;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(id===pid?1:0,t+0.012)})}
  setGainMatch(); if(!noUI){renderCards(); updateReadouts(); updateAB();} drawWave();
 }
-function updatePlayBtn(){var b=$("playBtn");b.textContent=S.playing?"❚❚":"▶";b.setAttribute("aria-label",S.playing?"Pause":"Play")}
+function updatePlayBtn(){var b=$("playBtn");b.textContent=S.playing?"❚❚":"▶";b.classList.toggle("on",S.playing);b.setAttribute("aria-label",S.playing?"Pause":"Play")}
 function nameOf(pid){return pid==="dry"?"DRY (−16 LUFS Ref)":(P[pid].term)}
 function updateAB(){
  var q=!!S.quiz; $("abWetName").textContent=q?"???":nameOf(S.lastWet);
  $("abDry").classList.toggle("active",S.active==="dry"); $("abWet").classList.toggle("active",S.active!=="dry");
+ $("abDry").setAttribute("aria-pressed",S.active==="dry"); $("abWet").setAttribute("aria-pressed",S.active!=="dry");
  var seg=S.data.segments[S.seg];
  $("nowPlaying").textContent="SEG "+(S.seg+1)+" · "+fmtMS(seg.start_s)+"–"+fmtMS(seg.end_s)+" · "+(q&&S.active!=="dry"?"MYSTERY":nameOf(S.active).toUpperCase());
 }
@@ -130,7 +131,7 @@ function renderInspector(){
  $("inspGrid").innerHTML=cells.map(function(c){return '<div class="cell"><span>'+c[0]+'</span><b>'+c[1]+'</b></div>'}).join("");
 }
 function renderPads(){
- $("pads").innerHTML=S.data.segments.map(function(s,i){return '<button class="pad'+(i===S.seg?' active':'')+'" data-i="'+i+'"><b>0'+(i+1)+'</b><small>'+s.title+'</small></button>'}).join("");
+ $("pads").innerHTML=S.data.segments.map(function(s,i){return '<button class="pad'+(i===S.seg?' active':'')+'" data-i="'+i+'" aria-pressed="'+(i===S.seg)+'"><b>0'+(i+1)+'</b><small>'+s.title+'</small><span class="sel-pill">선택됨</span></button>'}).join("");
 }
 function renderSegDesc(){var s=S.data.segments[S.seg];$("segDesc").innerHTML="<b>0"+(S.seg+1)+" · "+s.title+"</b> — "+s.desc+" <span class='mono'>("+fmtMS(s.start_s)+"–"+fmtMS(s.end_s)+")</span>"}
 function tagFor(mode){return mode==="pro"?'<span class="tag t-pro">PRO</span>':mode==="live"?'<span class="tag t-live">LIVE</span>':'<span class="tag t-tr">TRAINING</span>'}
@@ -138,13 +139,13 @@ function renderCards(){
  $("levelGrid").innerHTML=LEVELS.map(function(L){
   var cards=L.items.map(function(it){
    if(it==="ladder"){var cur=LADDER.some(function(l){return l[0]===S.active});
-     return '<div class="card'+(cur?' active':'')+'"><div class="ch"><span class="term">LUFS · True Peak 사다리</span>'+tagFor("pro")+'</div>'+
+     return '<div class="card'+(cur?' active':'')+'"><div class="ch"><span class="term">LUFS · True Peak 사다리 <span class="sel-pill ladder-pill">선택됨</span></span>'+tagFor("pro")+'</div>'+
      '<div class="params">Integrated LUFS / dBTP 실측 비교</div><div class="guide">음압 단계를 올려 보며 오른쪽 미터의 LUFS·True Peak 숫자를 확인하세요. −14는 스트리밍 표준이에요.</div><div class="ladder">'+
      LADDER.map(function(l){return '<button data-p="'+l[0]+'" class="'+(S.active===l[0]?'active':'')+'">'+l[1]+'</button>'}).join("")+'</div></div>'}
    if(it.indexOf("live:")===0){var l=LIVE[it];var on=(it==="live:mb"&&S.mb);
-     return '<button class="card'+(on?' active':'')+'" data-live="'+it+'"><div class="ch"><span class="term">'+l.term+'</span>'+tagFor("live")+'</div><div class="params">'+l.params+'</div><div class="guide">'+l.guide+'</div></button>'}
+     return '<button class="card'+(on?' active':'')+'" data-live="'+it+'"><div class="ch"><span class="term">'+l.term+(on?' <span class="sel-pill">ON</span>':'')+'</span>'+tagFor("live")+'</div><div class="params">'+l.params+'</div><div class="guide">'+l.guide+'</div></button>'}
    var p=P[it]; var c=clipInfo(it); var dim=(p.mode!==S.mode);
-   return '<button class="card'+(S.active===it?' active':'')+(dim?' dim':'')+(p.fail?' fail':'')+'" data-p="'+it+'"><div class="ch"><span class="term">'+p.term+'</span>'+tagFor(p.mode)+'</div>'+
+   return '<button class="card'+(S.active===it?' active':'')+(dim?' dim':'')+(p.fail?' fail':'')+'" data-p="'+it+'" aria-pressed="'+(S.active===it)+'"><div class="ch"><span class="term">'+p.term+(S.active===it?' <span class="sel-pill">✓ 선택됨</span>':'')+'</span>'+tagFor(p.mode)+'</div>'+
     '<div class="params">'+p.params+'</div><div class="guide"><b>'+p.ko+'</b> · '+p.guide+'</div><div class="meas">실측 '+c.lufs.toFixed(1)+' LUFS · '+fmtDb(c.true_peak)+' dBTP</div></button>';
   }).join("");
   return '<div class="level"><div class="level-h"><b>'+L.n+'</b><span>'+L.name+'</span><small>'+L.sub+'</small></div>'+cards+'</div>';
@@ -155,7 +156,7 @@ function renderPacks(){
  h+=PACKS.map(function(p,i){return '<div class="pack lock"><div class="pn">0'+(i+2)+' · GENRE PACK</div><div class="pt">'+p[0]+'</div><div class="ps">'+p[1]+'</div><span class="pst">🔒 COMING SOON</span></div>'}).join("");
  $("packRow").innerHTML=h;
 }
-function setMode(m){S.mode=m;document.querySelectorAll(".ct-btn").forEach(function(b){b.classList.toggle("active",b.dataset.mode===m)});
+function setMode(m){S.mode=m;document.querySelectorAll(".ct-btn").forEach(function(b){b.classList.toggle("active",b.dataset.mode===m);b.setAttribute("aria-selected",b.dataset.mode===m)});
  var n=$("modeNotice");n.textContent=NOTICE[m];n.classList.toggle("pro",m==="pro");
  var want=m==="pro"?"pro_stream":"tr_eq_hpf"; if(S.active!=="dry"&&P[S.active]&&P[S.active].mode!==m) select(want); else renderCards();
  if(S.active==="dry") S.lastWet=want, updateAB();}
@@ -235,7 +236,7 @@ function bind(){
  $("wave").onclick=function(e){var r=this.getBoundingClientRect();seek((e.clientX-r.left)/r.width*10)};
  $("abDry").onclick=function(){if(S.quiz)return quizAB(false);select("dry")};
  $("abWet").onclick=function(){if(S.quiz)return quizAB(true);select(S.lastWet)};
- $("gainMatch").onchange=function(){S.gm=this.checked;setGainMatch()};
+ $("gainMatch").onchange=function(){S.gm=this.checked;this.parentNode.classList.toggle("on",S.gm);setGainMatch()};
  $("outGain").oninput=setOut;
  $("fadeInBtn").onclick=function(){initAudio();var t=S.ctx.currentTime;A.fade.gain.cancelScheduledValues(t);A.fade.gain.setValueAtTime(0,t);A.fade.gain.linearRampToValueAtTime(1,t+3);S.off=0;play()};
  $("fadeOutBtn").onclick=function(){if(!S.playing||!S.ctx)return;var t=S.ctx.currentTime;A.fade.gain.cancelScheduledValues(t);A.fade.gain.setValueAtTime(A.fade.gain.value,t);A.fade.gain.linearRampToValueAtTime(0,t+3);
