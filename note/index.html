@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>오빠 전용 공부 노트 · v2026.12.17</title>
+<title>마스터링 공부 노트 · v2026.12.17</title>
 <meta name="version" content="v2026.12.17">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%230c0f15%27/%3E%3Cpath d=%27M4 3h8v10H4z%27 fill=%27%23dfe6f1%27/%3E%3Cpath d=%27M6 6h4M6 8.5h4M6 11h2.5%27 stroke=%27%232ee6a6%27 stroke-width=%271%27/%3E%3C/svg%3E">
 <style>
-/* 오빠 전용 공부 노트 · v2026.12.17 — 외부 CDN/서버/API 키 없음. 모든 메모는 이 브라우저에만 저장돼요. */
+/* 마스터링 공부 노트 · v2026.12.17 — 외부 CDN/서버/API 키 없음. 모든 메모는 이 브라우저에만 저장돼요. */
 :root{--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
 --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
 html[data-theme=dark]{--bg:#0c0f15;--panel:#141923;--panel2:#10141c;--line:#252d3b;--line2:#2f3a4d;--txt:#dfe6f1;--dim:#9aa6ba;--mute:#6b7789;
@@ -107,8 +107,8 @@ border:1px solid #2ee6a6;padding:10px 18px;border-radius:999px;font-weight:700;f
     <div class="brand">
       <div class="logo" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       <div>
-        <div class="brand-name">오빠 전용 공부 노트</div>
-        <div class="brand-sub">YTK ENTERTAINMENT · 오픈유어마인드 · Personal Study Notebook</div>
+        <div class="brand-name">마스터링 공부 노트</div>
+        <div class="brand-sub">YTK ENTERTAINMENT · 오픈유어마인드 · Mastering Study Note</div>
       </div>
     </div>
     <div class="top-right">
@@ -118,7 +118,7 @@ border:1px solid #2ee6a6;padding:10px 18px;border-radius:999px;font-weight:700;f
     </div>
   </header>
 
-  <div class="privacy">🔒 <span><b>비공개 저장</b> · 모든 메모는 오빠 기기 브라우저에만 저장되며 외부 서버로 전송되지 않습니다. (인터넷 연결 없이도 사용 가능 · 결제 없음)</span></div>
+  <div class="privacy">🔒 <span><b>비공개 저장</b> · 모든 메모는 내 기기 브라우저에만 저장되며 외부 서버로 전송되지 않습니다. (인터넷 연결 없이도 사용 가능 · 결제 없음)</span></div>
 
   <div class="toolbar">
     <div class="search"><input id="search" type="search" placeholder="제목 · 내용 · 태그 검색" aria-label="메모 검색"></div>
@@ -137,23 +137,23 @@ border:1px solid #2ee6a6;padding:10px 18px;border-radius:999px;font-weight:700;f
   </div>
 
   <footer class="footer">
-    <div>YTK ENTERTAINMENT · 오픈유어마인드 · 오빠 전용 공부 노트 · <b>v2026.12.17</b></div>
+    <div>YTK ENTERTAINMENT · 오픈유어마인드 · 마스터링 공부 노트 · <b>v2026.12.17</b></div>
     <div>브라우저 기록(데이터)을 지우면 메모도 함께 지워질 수 있어요. 가끔 <b style="color:inherit">전체 백업 (.json)</b>으로 파일을 저장해 두시면 안전해요.</div>
   </footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-/* 오빠 전용 공부 노트 · v2026.12.17 */
+/* 마스터링 공부 노트 · v2026.12.17 */
 (function(){
 "use strict";
 var VERSION="v2026.12.17";
-var KEY="ytk_study_note_v1", TKEY="ytk_study_note_theme";
+var KEY="ytk_mastering_study_note_public_v1", TKEY="ytk_study_note_theme";
 var CATS=[
- {id:"mastering",name:"마스터링 공부"},
- {id:"coding",name:"코딩 기초"},
- {id:"music",name:"음악·개선 메모"},
- {id:"electric",name:"전기기능사"}
+ {id:"mastering",name:"마스터링 용어"},
+ {id:"practice",name:"실습 메모"},
+ {id:"gear",name:"장비·청취 체크"},
+ {id:"free",name:"자유 노트"}
 ];
 var SEED=[
 {id:"seed_master_terms",cat:"mastering",pinned:true,title:"필수 전문용어 & 수치 레퍼런스 (기초→중급→고급)",tags:["용어","LUFS","EQ","레퍼런스"],body:
@@ -201,7 +201,7 @@ var SEED=[
 "\n"+
 "> 수치는 '기준점'이에요. 장르와 곡의 느낌에 따라 조금씩 달라질 수 있어요."},
 
-{id:"seed_gainmatch_earphone",cat:"mastering",pinned:false,title:"Gain Match & 이어폰 기준 가이드",tags:["Gain Match","이어폰","AKG","교차검증"],body:
+{id:"seed_gainmatch_earphone",cat:"gear",pinned:false,title:"Gain Match & 이어폰 기준 가이드",tags:["Gain Match","이어폰","AKG","교차검증"],body:
 "# Gain Match란?\n\n"+
 "사람 귀는 **소리만 커져도 \"음질이 좋아졌다!\"고 착각**해요.\n"+
 "원본(-16 LUFS)과 리미터를 건 소리(-8 LUFS)를 그냥 비교하면, 큰 쪽이 무조건 좋아 들려요.\n\n"+
@@ -225,66 +225,7 @@ var SEED=[
 "## 나의 청취 메모\n"+
 "- 메인 기준 기기: \n"+
 "- 레퍼런스 곡: \n"+
-"- 느낀 점: "},
-
-{id:"seed_coding_basics",cat:"coding",pinned:false,title:"기초 1단계: 웹사이트를 이루는 4가지 파일",tags:["HTML","CSS","JS","기초"],body:
-"# 웹사이트를 이루는 4가지 파일\n\n"+
-"마스터링 아카데미 사이트는 딱 4가지 조각으로 움직여요.\n\n"+
-"## 1. index.html — 뼈대\n"+
-"- 화면에 **무엇이 놓일지** 적는 설계도.\n"+
-"- 제목, 재생 버튼, 10초 구간 버튼, 유튜브 링크 같은 요소가 여기 있어요.\n"+
-"- 예: \`<button>▶</button>\` 처럼 태그(<>)로 요소를 적어요.\n\n"+
-"## 2. styles.css — 디자인 (옷)\n"+
-"- 뼈대에 입히는 옷. 배경색, 버튼 테두리, 글자 크기, 모바일 배치를 정해요.\n"+
-"- 예: \`.card.active { background: green; }\` → '선택된 카드'의 배경을 초록으로.\n"+
-"- 이번에 '선택한 버튼 색이 확연히 바뀌게' 고친 것도 주로 이 파일이에요.\n\n"+
-"## 3. app.js — 동작 (두뇌)\n"+
-"- \"버튼을 누르면 소리가 나고, A/B를 누르면 재생 위치를 유지한 채 다른 음원으로 바꿔라\" 같은 규칙.\n"+
-"- 선택된 버튼에 \`active\` 라는 표시(클래스)를 붙이면, CSS가 그 버튼을 색칠해요.\n\n"+
-"## 4. audio/ · data/ — 재료 창고\n"+
-"- 10초짜리 MP3 파일과 곡 제목·LUFS 수치 같은 데이터만 모아둔 폴더.\n"+
-"- 나중에 발라드·K-POP·CCM 곡을 추가할 때는 코드 전체를 고치기보다 이 창고에 재료를 추가하는 방식이에요.\n\n"+
-"# 공개 저장소에 API 키·비밀번호를 올리면 안 되는 이유\n\n"+
-"- **API 키 · 시크릿 키 · 토큰**은 계정이나 결제에 접속할 수 있는 '열쇠(비밀번호)'예요.\n"+
-"- 공개(Public) 저장소에 올라가면 누구나 볼 수 있고, 남의 사용량 요금이 내 카드로 나가거나 저장소가 망가질 수 있어요.\n"+
-"- 비밀번호가 담긴 파일(예: \`.env\`)은 올리지 않기.\n"+
-"- 마스터링 아카데미와 이 공부 노트는 순수 HTML/CSS/JS라서 **비밀 키가 하나도 없어요.** 그래서 공개해도 안전해요.\n\n"+
-"## 오늘 배운 것 메모\n"+
-"- "},
-
-{id:"seed_improve_memo",cat:"music",pinned:true,title:"마스터링 아카데미 개선 아이디어 메모장",tags:["개선","아이디어","마스터링 아카데미"],body:
-"# 마스터링 아카데미 개선 아이디어 메모장\n\n"+
-"사용하면서 불편하거나 개선할 점을 여기에 모아 두었다가, 한 번에 고치는 방향으로 진행해요.\n\n"+
-"## 지금까지 나온 아이디어\n"+
-"- [x] **선택한 버튼 색상 강조** — 누른 버튼이 선명한 색으로 채워지고 '선택됨' 표시가 보이게 (v2026.12.17 반영)\n"+
-"- [x] **내 공부 노트 연결** — 마스터링 아카데미 상단에 '내 공부 노트' 버튼 (v2026.12.17 반영)\n"+
-"- [ ] **유선 AKG 기준 + 에어팟 프로 교차검증 가이드** — 기준 장비 체크 가이드로 안내\n"+
-"- [ ] **귀 트이기 챌린지 성공 임팩트** — 성공했을 때만 세련된 효과와 짧은 효과음\n"+
-"- [ ] **목표 스펙(-14 LUFS) 달성 미션** — 게임처럼 성취감 주기\n"+
-"- [ ] **초보자가 덜 당황하도록** — 맨 위 3단계 안내 또는 '왕초보 간편 보기'\n"+
-"- [ ] **6개 장르 팩 확장** — 발라드 · K-POP · CCM · 어쿠스틱 · EDM · 팝 (각 1분, 10초×6구간)\n"+
-"- [ ] **홍보** — 'A와 B 중 진짜 상업 마스터링은?' 같은 귀 테스트 쇼츠\n"+
-"- [ ] **전용 마스터링 툴 연동** — 완곡 마스터링·다운로드는 나중에 개인 전용 프로그램에 적용\n"+
-"- [ ] 구독/결제(10초 무료 · 1분 결제)는 수요를 먼저 확인한 뒤 검토\n\n"+
-"## 새로 발견한 점 (직접 적어 주세요)\n"+
-"- \n"+
-"- "},
-
-{id:"seed_electric",cat:"electric",pinned:false,title:"전기기능사 공부 메모 시작",tags:["전기기능사","공부"],body:
-"# 전기기능사 공부 메모\n\n"+
-"이론을 차분히 공부하면서 중요한 공식과 헷갈리는 부분을 여기에 정리해요.\n\n"+
-"## 공부 순서 메모\n"+
-"- 이론 교재로 먼저 개념 정리 → 노트 필기 → 문제 풀이 → 영상은 복습용\n\n"+
-"## 오늘 공부한 내용\n"+
-"- 날짜: \n"+
-"- 단원: \n"+
-"- 핵심 내용: \n\n"+
-"## 공식 정리\n"+
-"- \n\n"+
-"## 헷갈리거나 물어볼 것\n"+
-"- \n\n"+
-"## 오답 노트\n"+
-"- "}
+"- 느낀 점: "}
 ];
 
 function $(id){return document.getElementById(id)}
@@ -421,11 +362,11 @@ function chooseBox(title,msg,opts){
 /* actions */
 function newNote(){var t=now();var n={id:uid(),cat:state.tab!=="all"?state.tab:"music",title:"",body:"",tags:[],pinned:false,created:t,updated:t,starter:false};
  state.notes.push(n);state.sel=n.id;state.q="";$("search").value="";state.preview=false;save();renderAll();$("titleIn").focus();toast("새 메모를 만들었어요")}
-function exportJson(){download("오빠_전용_공부노트_백업_"+today()+"_v2026.12.17.json",JSON.stringify({app:"오빠 전용 공부 노트",version:VERSION,exported:now(),notes:state.notes},null,2),"application/json")}
+function exportJson(){download("마스터링_공부노트_백업_"+today()+"_v2026.12.17.json",JSON.stringify({app:"마스터링 공부 노트",version:VERSION,exported:now(),notes:state.notes},null,2),"application/json")}
 function exportMd(){var order=CATS.map(function(c){return c.id});var ns=state.notes.slice().sort(function(a,b){return order.indexOf(a.cat)-order.indexOf(b.cat)});
- var out="# 오빠 전용 공부 노트 · "+VERSION+"\n\n내보낸 날짜: "+fmtDate(now())+"\n";var last=null;
+ var out="# 마스터링 공부 노트 · "+VERSION+"\n\n내보낸 날짜: "+fmtDate(now())+"\n";var last=null;
  ns.forEach(function(n){if(n.cat!==last){out+="\n\n---\n\n# ▣ "+catName(n.cat)+"\n";last=n.cat}out+="\n## "+(n.pinned?"📌 ":"")+(n.title||"제목 없음")+"\n\n"+(n.tags.length?"태그: "+n.tags.join(", ")+"\n\n":"")+(n.body||"")+"\n"});
- download("오빠_전용_공부노트_전체_"+today()+"_v2026.12.17.md",out,"text/markdown;charset=utf-8")}
+ download("마스터링_공부노트_전체_"+today()+"_v2026.12.17.md",out,"text/markdown;charset=utf-8")}
 function importJson(file){
  var r=new FileReader();
  r.onload=function(){var d;try{d=JSON.parse(String(r.result).replace(/^\ufeff/,""))}catch(e){toast("백업 파일(.json)을 읽을 수 없어요");return}
