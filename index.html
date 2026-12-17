@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mastering Academy · Nature's Aria — Yongtae Kim · v2026.12.17</title>
+<meta name="description" content="Yongtae Kim의 곡 Nature's Aria 1분(10초×6구간)으로 배우는 단계별 마스터링 실습 · v2026.12.17">
+<meta name="version" content="v2026.12.17">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%230c0f15%27/%3E%3Crect x=%273%27 y=%278%27 width=%272%27 height=%275%27 fill=%27%2338d6f5%27/%3E%3Crect x=%277%27 y=%273%27 width=%272%27 height=%2710%27 fill=%27%232ee6a6%27/%3E%3Crect x=%2711%27 y=%276%27 width=%272%27 height=%277%27 fill=%27%2338d6f5%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=2026.12.17">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div>
+        <div class="brand-name">MASTERING ACADEMY</div>
+        <div class="brand-sub">YTK ENTERTAINMENT · 오픈유어마인드</div>
+      </div>
+    </div>
+    <div class="top-right">
+      <span class="badge badge-ver" id="verBadge">v2026.12.17</span>
+      <span class="badge">1분 체험 (10초×6구간)</span>
+    </div>
+  </header>
+
+  <section class="panel inspector">
+    <div class="insp-main">
+      <div class="label">TRACK INSPECTOR</div>
+      <h1 class="track-title">Nature's Aria</h1>
+      <div class="track-artist">Yongtae Kim</div>
+    </div>
+    <div class="insp-grid" id="inspGrid"></div>
+    <a class="btn-yt" id="ytBtn" href="https://youtu.be/yCM8gtNw4SE" target="_blank" rel="noopener">Full Track <span>↗</span> YouTube</a>
+  </section>
+
+  <section class="panel course">
+    <div class="course-toggle" role="tablist">
+      <button class="ct-btn active" data-mode="training" role="tab"><b>초보 코스 · Training</b><small>과장 체험</small></button>
+      <button class="ct-btn" data-mode="pro" role="tab"><b>고급 코스 · Pro</b><small>실전 마스터링</small></button>
+    </div>
+    <p class="notice" id="modeNotice"></p>
+  </section>
+
+  <div class="main-grid">
+    <section class="panel deck">
+      <div class="deck-head">
+        <div class="label">10s LOOP TRANSPORT</div>
+        <div class="now" id="nowPlaying">—</div>
+      </div>
+      <div class="pads" id="pads"></div>
+      <div class="segdesc" id="segDesc"></div>
+      <div class="wave-wrap">
+        <canvas id="wave" height="150"></canvas>
+        <div class="loading" id="loading">LOADING…</div>
+      </div>
+      <div class="transport">
+        <button class="tbtn play" id="playBtn" aria-label="Play">▶</button>
+        <button class="tbtn" id="loopBtn" aria-pressed="true">⟲ LOOP</button>
+        <div class="time mono" id="timeRead">00:00.00 / 00:10.00</div>
+        <div class="ab">
+          <button class="abbtn active" id="abDry">A · DRY</button>
+          <button class="abbtn" id="abWet">B · <span id="abWetName">—</span></button>
+        </div>
+        <label class="switch"><input type="checkbox" id="gainMatch"><span></span>GAIN MATCH</label>
+      </div>
+      <div class="livebar">
+        <div class="fader">
+          <span class="label">OUTPUT</span>
+          <input type="range" id="outGain" min="-24" max="6" step="0.5" value="0">
+          <span class="mono" id="outGainRead">0.0 dB</span>
+        </div>
+        <button class="chip" id="fadeInBtn">FADE IN 3s</button>
+        <button class="chip" id="fadeOutBtn">FADE OUT 3s</button>
+        <button class="chip" id="mbBtn" aria-pressed="false">MULTIBAND DYN · OFF</button>
+      </div>
+    </section>
+
+    <section class="panel meters">
+      <div class="label">ANALYZER · RTA</div>
+      <canvas id="rta" height="170"></canvas>
+      <div class="meter-row">
+        <div class="lr">
+          <div class="lr-bar"><i id="mL"></i><b id="pkL"></b></div>
+          <div class="lr-bar"><i id="mR"></i><b id="pkR"></b></div>
+          <div class="lr-lab mono"><span>L</span><span>R</span></div>
+        </div>
+        <div class="readouts">
+          <div class="ro"><span>INTEGRATED</span><b class="mono" id="roLufs">—</b><em>LUFS</em></div>
+          <div class="ro"><span>TRUE PEAK</span><b class="mono" id="roTp">—</b><em>dBTP</em></div>
+          <div class="ro"><span>LRA</span><b class="mono" id="roLra">—</b><em>LU</em></div>
+          <div class="ro"><span>LIVE PEAK L / R</span><b class="mono" id="roLive">—</b><em>dBFS</em></div>
+        </div>
+      </div>
+      <div class="corr">
+        <div class="corr-lab mono"><span>-1</span><span>CORRELATION</span><span>+1</span></div>
+        <div class="corr-bar"><i id="corrDot"></i></div>
+      </div>
+      <p class="tiny">LUFS · True Peak · LRA는 렌더된 MP3를 ffmpeg ebur128로 실측한 값이에요. L/R·RTA·Correlation은 브라우저에서 실시간 측정돼요.</p>
+    </section>
+  </div>
+
+  <section class="panel levels">
+    <div class="levels-head">
+      <div class="label">CURRICULUM · LEVEL 1 → 4</div>
+      <div class="legend"><span class="tag t-tr">TRAINING</span><span class="tag t-pro">PRO</span><span class="tag t-live">LIVE</span></div>
+    </div>
+    <div class="level-grid" id="levelGrid"></div>
+  </section>
+
+  <section class="panel quiz" id="quiz">
+    <div class="quiz-head">
+      <div>
+        <div class="label">EAR TRAINING</div>
+        <h2>귀 트이기 챌린지</h2>
+      </div>
+      <div class="quiz-diff">
+        <button class="chip active" data-diff="training">Training 난이도</button>
+        <button class="chip" data-diff="pro">Pro 난이도</button>
+      </div>
+      <div class="quiz-score">
+        <div class="mono" id="qScore">0 / 0</div>
+        <div class="rank" id="qRank">입문자</div>
+      </div>
+    </div>
+    <div class="quiz-body">
+      <button class="btn-primary" id="qStart">▶ 새 문제</button>
+      <div class="ab quiz-ab">
+        <button class="abbtn" id="qDry" disabled>A · DRY</button>
+        <button class="abbtn" id="qMystery" disabled>B · MYSTERY ?</button>
+      </div>
+      <div class="q-msg" id="qMsg">새 문제를 누르면 무작위 10초 구간에 숨겨진 프리셋이 걸려요. Dry와 Mystery를 번갈아 듣고 어떤 기법인지 맞혀 보세요.</div>
+      <div class="q-choices" id="qChoices"></div>
+    </div>
+  </section>
+
+  <section class="panel packs">
+    <div class="label">TRACK LIBRARY · 실습 음원 팩</div>
+    <div class="pack-row" id="packRow"></div>
+    <p class="tiny">장르 팩은 앞으로 추가될 예정인 미리보기 자리예요. 각 곡은 1분(10초×6구간)만 공개돼요. 현재 결제 기능은 없어요.</p>
+  </section>
+
+  <footer class="footer">
+    <div>YTK ENTERTAINMENT · 오픈유어마인드 · 제작 도움: 별 (AI-assisted) · <b>v2026.12.17</b></div>
+    <div class="tiny">이 사이트는 순수 정적(HTML/CSS/JS) 페이지로, API 키·토큰·비밀번호 같은 비밀 정보가 전혀 들어 있지 않아요. 음원은 곡의 1분(0:45–1:45) 실습용 구간만 포함돼요. © Yongtae Kim</div>
+  </footer>
+</div>
+<script src="app.js?v=2026.12.17"></script>
+</body>
+</html>
