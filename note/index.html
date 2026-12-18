@@ -390,7 +390,7 @@ function bind(){
  $("impBtn").onclick=function(){$("impFile").click()};
  $("impFile").onchange=function(){if(this.files&&this.files[0])importJson(this.files[0]);this.value=""};
  $("themeBtn").onclick=function(){var t=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";applyTheme(t);try{localStorage.setItem(TKEY,t)}catch(e){}};
- if(location.protocol==="file:") $("backBtn").href="https://bluestone1903-ship-it.github.io/mastering-academy/";
+ if(location.protocol==="file:") $("backBtn").href="https://hayandol.github.io/mastering-academy/";
 }
 
 initTheme(); load(); bind();
